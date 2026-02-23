@@ -14,11 +14,11 @@ const router = createRouter({
       name: 'about',
       component: () => import('../views/AboutView.vue'),
     },
-    {
-      path: '/products',
-      name: 'products',
-      component: () => import('../components/theories/lifecycle-hooks/index.vue'),
-    },
+    // {
+    //   path: '/products',
+    //   name: 'products',
+    //   component: () => import('../components/theories/lifecycle-hooks/index.vue'),
+    // },
     {
       path: '/product/:id',
       name: 'product-detail',
@@ -27,6 +27,30 @@ const router = createRouter({
       meta: {
         requiresAuth: true,
       },
+    },
+    {
+      path: '/sc',
+      name: 'sc',
+      redirect: { name: 'tasks' },
+      component: () => import('../todos/Todo.vue'),
+      children: [
+        {
+          path: 'tasks',
+          name: 'tasks',
+          component: () => import('../todos/tasks/TaskList.vue'),
+        },
+        {
+          path: 'new-task',
+          name: 'new-task',
+          component: () => import('../todos/tasks/TaskForm.vue'),
+        },
+        {
+          path: 'edit-task/:id',
+          name: 'edit-task',
+          component: () => import('../todos/tasks/TaskForm.vue'),
+          props: true,
+        },
+      ],
     },
   ],
 })
